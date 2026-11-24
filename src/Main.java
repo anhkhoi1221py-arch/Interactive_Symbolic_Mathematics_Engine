@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
@@ -10,12 +11,13 @@ public class Main {
             System.out.println("You entered: " + expression);
         }
 
-        Token token = new Token(TokenType.NUMBER, "12.5", 9);
+        Lexer lexer = new Lexer(expression);
+        List<Token> tokens = lexer.tokenize();
 
-        System.out.println(token.getType());
-        System.out.println(token.getText());
-        System.out.println(token.getPosition());
-        System.out.println(token);
+        for (Token token : tokens) {
+            System.out.println(token);
+        }
+
         scanner.close();
     }
 }
