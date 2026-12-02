@@ -6,5 +6,6 @@ public enum TokenType {
     MULTIPLY,
     DIVIDE,
     LEFT_PAREN,
-    RIGHT_PAREN
+    RIGHT_PAREN,
+    NEGATE
 }

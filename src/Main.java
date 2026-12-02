@@ -14,9 +14,14 @@ public class Main {
         Lexer lexer = new Lexer(expression);
         List<Token> tokens = lexer.tokenize();
 
-        for (Token token : tokens) {
-            System.out.println(token);
+        Parser parser = new Parser();
+        List<Token> postfix = parser.toPostfix(tokens);
+        System.out.print("Postfix: ");
+
+        for (Token token : postfix) {
+            System.out.print(token.getText() + " ");
         }
+        System.out.println();
 
         scanner.close();
     }
