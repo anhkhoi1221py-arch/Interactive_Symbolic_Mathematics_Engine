@@ -23,6 +23,11 @@ public class Main {
         }
         System.out.println();
 
+        ExpressionTree tree = new ExpressionTree();
+        Node root = tree.build(postfix);
+        System.out.println("Expression Tree:");
+        tree.printTree(root, "", "Root: ");
+
         scanner.close();
     }
 }
