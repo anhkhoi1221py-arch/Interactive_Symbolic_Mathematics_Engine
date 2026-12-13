@@ -28,6 +28,20 @@ public class Main {
         System.out.println("Expression Tree:");
         tree.printTree(root, "", "Root: ");
 
+        VariableTable variables = new VariableTable();
+        for (Token token : tokens) {
+            if (token.getType() == TokenType.VARIABLE) {
+                String name = token.getText();
+                if (!variables.contains(name)) {
+                    System.out.print("Enter value for " + name + ": ");
+                    double value = Double.parseDouble(scanner.nextLine());
+                    variables.set(name, value);
+                }
+            }
+        }
+
+        System.out.println(variables.get("z"));
+
         scanner.close();
     }
 }
