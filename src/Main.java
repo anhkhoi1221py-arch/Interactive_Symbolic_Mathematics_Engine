@@ -39,8 +39,10 @@ public class Main {
                 }
             }
         }
-
-        System.out.println(variables.get("z"));
+        
+        Evaluator evaluator = new Evaluator();
+        double result = evaluator.evaluate(root, variables);
+        System.out.println("Result: " + result);
 
         scanner.close();
     }
