@@ -28,6 +28,28 @@ public class Main {
         System.out.println("Expression Tree:");
         tree.printTree(root, "", "Root: ");
 
+        Simplifier simplifier = new Simplifier();
+        Node simplified = simplifier.simplify(root);
+        System.out.println("Simplified Tree :");
+        tree.printTree(simplified, "", "Root: ");
+
+        System.out.println("Original Expression: " + tree.toInfix(root));
+        System.out.println("Simplified Expression: " + tree.toInfix(simplified));
+        System.out.println();
+
+        int originalNodes = tree.countNodes(root);
+        int simplifiedNodes = tree.countNodes(simplified);
+
+        int originalHeight = tree.height(root);
+        int simplifiedHeight = tree.height(simplified);
+
+        System.out.println("Tree Statistics:");
+        System.out.println("Original Nodes: " + originalNodes);
+        System.out.println("Simplified Nodes: " + simplifiedNodes);
+        System.out.println("Original Height: " + originalHeight);
+        System.out.println("Simplified Height: " + simplifiedHeight);
+        System.out.println();
+
         VariableTable variables = new VariableTable();
         for (Token token : tokens) {
             if (token.getType() == TokenType.VARIABLE) {
@@ -44,6 +66,9 @@ public class Main {
 
         Evaluator evaluator = new Evaluator();
         double recursiveResult = evaluator.evaluate(root, variables);
+
+        double simplifiedResult = evaluator.evaluate(simplified, variables);
+        System.out.println("Simplified Result: " + simplifiedResult);
 
         System.out.println("Recursive Result: " + recursiveResult);
         System.out.println("Postfix Result: " + postfixResult);

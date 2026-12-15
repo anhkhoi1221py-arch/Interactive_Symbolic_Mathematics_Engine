@@ -64,4 +64,72 @@ public class ExpressionTree {
         printTree(node.getLeft(), indent + "  ", "L: ");
         printTree(node.getRight(), indent + "  ", "R: ");
     }
+
+    private int priority (TokenType type) {
+        return switch (type) {
+            case PLUS, MINUS -> 1;
+            case MULTIPLY, DIVIDE -> 2;
+            case NEGATE -> 3;
+            default -> 4;
+        };
+    }
+    
+    public String toInfix(Node node) {
+        return toInfix(node, 0, false);
+    }
+
+    private String toInfix(Node node, int parentPriority, boolean isRight) {
+        Token token = node.getToken();
+        TokenType type = token.getType();
+
+        if (type == TokenType.VARIABLE) {
+            return token.getText();
+        }
+
+        if (type == TokenType.NUMBER) {
+            String text = token.getText();
+            if (text.endsWith(".0")) {
+                text = text.substring(0, text.length() - 2);
+            }
+            return text;
+        }
+
+        int currentPriority = priority(type);
+        String expression;
+
+        if (type == TokenType.NEGATE) {
+            String right = toInfix(node.getRight(), currentPriority, true);
+            expression = "-" + right;
+        } else {
+            String left = toInfix(node.getLeft(), currentPriority, false);
+            String right = toInfix(node.getRight(), currentPriority, true);
+            expression = left + " " + token.getText() + " " + right;
+        }
+
+        if (currentPriority < parentPriority 
+            || (currentPriority == parentPriority 
+                && isRight
+                && type != TokenType.NEGATE)) {
+            return "(" + expression + ")";
+        }
+        return expression;
+    }
+
+    public int countNodes(Node node) {
+        if (node == null) {
+            return 0;
+        }
+        int leftCount = countNodes(node.getLeft());
+        int rightCount = countNodes(node.getRight());
+        return 1 + leftCount + rightCount;
+    }
+
+    public int height(Node node) {
+        if (node == null) {
+            return 0;
+        }
+        int leftHeight = height(node.getLeft());
+        int rightHeight = height(node.getRight());
+        return 1 + Math.max(leftHeight, rightHeight);
+    }
 }
