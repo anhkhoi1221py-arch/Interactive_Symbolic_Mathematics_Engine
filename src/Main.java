@@ -39,10 +39,14 @@ public class Main {
                 }
             }
         }
-        
+        PostfixEvaluator postfixEvaluator = new PostfixEvaluator();
+        double postfixResult = postfixEvaluator.evaluate(postfix, variables);
+
         Evaluator evaluator = new Evaluator();
-        double result = evaluator.evaluate(root, variables);
-        System.out.println("Result: " + result);
+        double recursiveResult = evaluator.evaluate(root, variables);
+
+        System.out.println("Recursive Result: " + recursiveResult);
+        System.out.println("Postfix Result: " + postfixResult);
 
         scanner.close();
     }
