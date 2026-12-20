@@ -9,6 +9,8 @@ public class CalculatorGUI extends JFrame {
     private final JTextArea output = new JTextArea(12, 48);
     private final JLabel nodes = new JLabel();
     private final JLabel height = new JLabel();
+    private final TreePanel originalTreePanel = new TreePanel();
+    private final TreePanel simplifiedTreePanel = new TreePanel();
 
     public CalculatorGUI() {
         super("Interactive Symbolic Mathematics Engine");
@@ -22,14 +24,19 @@ public class CalculatorGUI extends JFrame {
         );
 
         page.add(createInputPanel(), BorderLayout.NORTH);
-        page.add(createResultPanel(), BorderLayout.CENTER);
+
+        JPanel centerPanel = new JPanel(new GridLayout(2, 1, 0, 12));
+        centerPanel.add(createResultPanel());
+        centerPanel.add(createTreePanel());
+
+        page.add(centerPanel, BorderLayout.CENTER);
         page.add(createStatisticsPanel(), BorderLayout.SOUTH);
 
         setContentPane(page);
 
         clearResults();
-
-        pack();
+        
+        setSize(1100,800);
         setLocationRelativeTo(null);
     }
 
@@ -114,12 +121,35 @@ public class CalculatorGUI extends JFrame {
         return panel;
     }
 
+    private JPanel createTreePanel() {
+
+        JPanel panel = new JPanel(new GridLayout(1, 2, 12, 0));
+
+        JScrollPane originalScroll = new JScrollPane(originalTreePanel);
+        originalScroll.setBorder(
+            BorderFactory.createTitledBorder("Original Tree")
+        );
+
+        JScrollPane simplifiedScroll = new JScrollPane(simplifiedTreePanel);
+        simplifiedScroll.setBorder(
+            BorderFactory.createTitledBorder("Simplified Tree")
+        );
+
+        panel.add(originalScroll);
+        panel.add(simplifiedScroll);
+
+        return panel;
+    }
+
     private void clearResults() {
 
         output.setText("");
 
         nodes.setText("Nodes: -");
         height.setText("Height: -");
+
+        originalTreePanel.clearTree();
+        simplifiedTreePanel.clearTree();
     }
 
     private void calculateExpression() {
@@ -167,6 +197,8 @@ public class CalculatorGUI extends JFrame {
                 new PostfixEvaluator().evaluate(
                     postfix, variables
                 );
+                originalTreePanel.setTree(root);
+                simplifiedTreePanel.setTree(simplified);
 
             StringJoiner text = new StringJoiner(" ");
 
