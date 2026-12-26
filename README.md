@@ -2,6 +2,10 @@
 
 A Java Swing application for evaluating and simplifying arithmetic expressions. It draws the original and simplified expression trees side by side and compares three results: direct postfix evaluation, recursive tree evaluation, and evaluation of the simplified tree.
 
+Enter `2^3^2` to see why the result is **512**. The right subtree evaluates `3^2` first, leaving `2^9`. Moving the parentheses to `(2^3)^2` gives **64** instead.
+
+![Swing GUI showing the right-nested power tree and its simplified value of 512](docs/power.png)
+
 ## Quick start
 
 Install a JDK and make sure both `java` and `javac` are on your PATH. Tested with JDK 25.0.2. The GUI requires a desktop environment. No external libraries are needed.
@@ -35,6 +39,20 @@ Even before x has a value, the engine can remove the addition of zero and comput
 | Height in levels | 3 | 2 |
 | Result at x = 4 | 20 | 20 |
 
+### Operators and precedence
+
+Use `^` for exponentiation. The parser groups powers from right to left and evaluates powers before a leading minus. Use parentheses to include the sign in the base.
+
+| Input | Grouping | Result |
+| --- | --- | ---: |
+| `2^3^2` | `2^(3^2)` | 512 |
+| `(2^3)^2` | `8^2` | 64 |
+| `-2^2` | `-(2^2)` | -4 |
+| `(-2)^2` | `(-2)*(-2)` | 4 |
+| `2^-3` | `2^(-3)` | 0.125 |
+
+Both evaluators use Java's `Math.pow`. Some inputs produce non-finite results, such as `NaN` for `(-1)^0.5` or `Infinity` for `0^-1`.
+
 ### More examples
 
 | Input | What to look for |
@@ -45,12 +63,12 @@ Even before x has a value, the engine can remove the addition of zero and comput
 | `(x+0)*(y*1)+(2+3)` | The simplified tree represents `x * y + 5`. |
 | `8/(3-3)` | The denominator simplifies to zero and triggers an error. |
 
-The engine supports decimal numbers, variables, parentheses, unary minus and the four basic arithmetic operations. Write multiplication explicitly as `2*x`. Calculations use Java `double` values, so rounding errors are possible. Symbolic operations are limited to local simplification rules. Equation solving and differentiation are outside the current scope.
+The engine supports decimal numbers, variables, parentheses, unary minus, exponentiation and the four basic arithmetic operations. Write multiplication explicitly as `2*x`. Calculations use Java `double` values, so rounding errors are possible. Symbolic operations are limited to local simplification rules. Equation solving and differentiation are outside the current scope.
 
 ## How it works
 
 1. [Lexer](src/Lexer.java) reads the input into an ordered list of tokens. Each token retains its starting position for error reporting.
-2. [Parser](src/Parser.java) uses the Shunting-yard algorithm and an operator stack to produce postfix notation. For the first example, the sequence is `x 0 + 2 3 + *`.
+2. [Parser](src/Parser.java) uses the Shunting-yard algorithm and an operator stack to produce postfix notation. For `(x+0)*(2+3)`, the sequence is `x 0 + 2 3 + *`.
 3. [PostfixEvaluator](src/PostfixEvaluator.java) processes this sequence with a stack of numbers. [ExpressionTree](src/ExpressionTree.java) builds a tree using a stack of subtrees. Both pop the right operand first, which preserves the order of subtraction and division.
 4. [Evaluator](src/Evaluator.java) visits the tree in postorder, evaluating children before their parent. [VariableTable](src/VariableTable.java) maps variable names to values using a HashMap.
 5. [Simplifier](src/Simplifier.java) works from the leaves upward. It folds constants, removes neutral operations and cancels double negation. Processing children first also catches division by zero inside `0*(1/0)`.
@@ -72,19 +90,27 @@ One input token can trigger several pops, but each operator enters and leaves th
 
 ## Tests
 
-After compiling, run both suites from the repository root.
+After compiling, run all three suites from the repository root.
 
 ```sh
 java -cp bin EngineTest
 java -cp bin SimplifierTest
+java -cp bin PowerTest
 ```
 
 | Suite | Coverage | Passed |
 | --- | --- | ---: |
 | [EngineTest](Test/EngineTest.java) | Arithmetic, precedence, variables, unary minus and invalid input | 35/35 |
 | [SimplifierTest](Test/SimplifierTest.java) | Constant folding, rewrite rules, nested expressions and division by zero | 40/40 |
+| [PowerTest](Test/PowerTest.java) | Power grouping, negative exponents, variables and infix round trips | 9/9 |
+| **Total** | **All three suites** | **84/84** |
 
 ## Performance benchmark
+
+![Evaluation times for original and simplified trees at six input sizes](docs/evaluation.svg)
+
+In the [recorded benchmark](results/performance.csv), the largest input shrank from 1,999 nodes to 999. Evaluation took 17.137 µs on the original tree and 8.415 µs on the simplified tree (2.04× speedup). Simplification itself took 12.155 µs, so simplifying and evaluating once took longer than evaluating the original tree once. These measurements predate exponentiation support.
+
 
 Run [PerformanceTest](Test/PerformanceTest.java) separately to measure processing time, node count and tree height across input sizes.
 
