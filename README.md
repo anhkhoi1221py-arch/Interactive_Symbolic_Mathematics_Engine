@@ -1,4 +1,8 @@
 # Interactive Symbolic Mathematics Engine
+[![Java CI](https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine/actions/workflows/java-ci.yml/badge.svg)](https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine/actions/workflows/java-ci.yml)
+![Java](https://img.shields.io/badge/Java-25-orange)
+![GUI](https://img.shields.io/badge/GUI-Swing-blue)
+![Tests](https://img.shields.io/badge/Tests-84%20Passed-brightgreen)
 
 A Java Swing application for evaluating and simplifying arithmetic expressions. It draws the original and simplified expression trees side by side and compares three results: direct postfix evaluation, recursive tree evaluation, and evaluation of the simplified tree.
 
