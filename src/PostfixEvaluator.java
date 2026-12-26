@@ -26,7 +26,8 @@ public class PostfixEvaluator {
             } else if (type == TokenType.PLUS
                 || type == TokenType.MINUS
                 || type == TokenType.MULTIPLY
-                || type == TokenType.DIVIDE) {
+                || type == TokenType.DIVIDE
+                || type == TokenType.POWER) {
                 if (stack.size() < 2) {
                     throw new IllegalArgumentException(
                         "Missing operand for " + token.getText() 
@@ -39,6 +40,7 @@ public class PostfixEvaluator {
                     case PLUS -> left + right;
                     case MINUS -> left - right;
                     case MULTIPLY -> left * right;
+                    case POWER -> Math.pow(left, right);
                     case DIVIDE -> {
                         if (right == 0.0) {
                             throw new ArithmeticException(

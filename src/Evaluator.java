@@ -19,7 +19,8 @@ public class Evaluator {
         if (type == TokenType.PLUS
             || type == TokenType.MINUS
             || type == TokenType.MULTIPLY
-            || type == TokenType.DIVIDE) {
+            || type == TokenType.DIVIDE
+            || type == TokenType.POWER) {
 
             double left = evaluate(node.getLeft(), variables);
             double right = evaluate(node.getRight(), variables);
@@ -28,6 +29,7 @@ public class Evaluator {
                 case PLUS -> left + right;
                 case MINUS -> left - right;
                 case MULTIPLY -> left * right;
+                case POWER -> Math.pow(left, right);
                 case DIVIDE -> {
                     if (right == 0) {
                         throw new ArithmeticException(

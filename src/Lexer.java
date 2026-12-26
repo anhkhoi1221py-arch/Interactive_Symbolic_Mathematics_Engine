@@ -92,6 +92,7 @@ public class Lexer {
                 case '-' -> type = TokenType.MINUS;
                 case '*' -> type = TokenType.MULTIPLY;
                 case '/' -> type = TokenType.DIVIDE;
+                case '^' -> type = TokenType.POWER;
                 case '(' -> type = TokenType.LEFT_PAREN;
                 case ')' -> type = TokenType.RIGHT_PAREN;
                 default -> type = null;

@@ -8,6 +8,7 @@ public class Parser{
             case PLUS, MINUS -> 1;
             case MULTIPLY, DIVIDE -> 2;
             case NEGATE -> 3;
+            case POWER -> 4;
             default -> 0;
         };
     }
@@ -68,9 +69,11 @@ public class Parser{
                     );
                 }
 
-                while (!operator.isEmpty() && operator.peek().getType() 
-                    != TokenType.LEFT_PAREN
-                    && priority(operator.peek().getType()) >= priority(type)){
+                while (!operator.isEmpty()
+                    && operator.peek().getType() != TokenType.LEFT_PAREN
+                    && (priority(operator.peek().getType()) > priority(type)
+                       || (priority(operator.peek().getType()) == priority(type) 
+                       && type != TokenType.POWER))){
                     output.add(operator.pop());
                 }
                 operator.push(token);

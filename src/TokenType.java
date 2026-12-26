@@ -5,6 +5,7 @@ public enum TokenType {
     MINUS,
     MULTIPLY,
     DIVIDE,
+    POWER,
     LEFT_PAREN,
     RIGHT_PAREN,
     NEGATE

@@ -15,7 +15,8 @@ public class ExpressionTree {
             } else if (type == TokenType.PLUS
                 || type == TokenType.MINUS
                 || type == TokenType.MULTIPLY
-                || type == TokenType.DIVIDE) {
+                || type == TokenType.DIVIDE
+                || type == TokenType.POWER) {
 
                 if (stack.size() < 2) {
                     throw new IllegalArgumentException(
@@ -70,7 +71,8 @@ public class ExpressionTree {
             case PLUS, MINUS -> 1;
             case MULTIPLY, DIVIDE -> 2;
             case NEGATE -> 3;
-            default -> 4;
+            case POWER -> 4;
+            default -> 5;
         };
     }
     
@@ -88,8 +90,15 @@ public class ExpressionTree {
 
         if (type == TokenType.NUMBER) {
             String text = token.getText();
+
             if (text.endsWith(".0")) {
                 text = text.substring(0, text.length() - 2);
+            }
+
+            if (!isRight
+                && parentPriority == priority(TokenType.POWER)
+                && text.startsWith("-")){
+                    return "(" + text + ")";
             }
             return text;
         }
@@ -108,7 +117,7 @@ public class ExpressionTree {
 
         if (currentPriority < parentPriority 
             || (currentPriority == parentPriority 
-                && isRight
+                && (type == TokenType.POWER ? !isRight : isRight)
                 && type != TokenType.NEGATE)) {
             return "(" + expression + ")";
         }
