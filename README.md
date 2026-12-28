@@ -1,5 +1,5 @@
 # Interactive Symbolic Mathematics Engine
-[![Java CI](https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine/actions/workflows/java-ci.yml/badge.svg)](https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine/actions/workflows/java-ci.yml)
+[![Java CI](https://github.com/anhkhoi1221py-arch/symbolic-math-engine/actions/workflows/java-ci.yml/badge.svg)](https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine/actions/workflows/java-ci.yml)
 ![Java](https://img.shields.io/badge/Java-25-orange)
 ![GUI](https://img.shields.io/badge/GUI-Swing-blue)
 ![Tests](https://img.shields.io/badge/Tests-84%20Passed-brightgreen)
@@ -12,7 +12,7 @@ Enter `2^3^2` to see why the result is **512**. The right subtree evaluates `3^2
 
 ## Download
 
-[Download v1.0.0 (.jar)](https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine/releases/download/v1.0.0/SymbolicMathEngine-v1.0.0.jar)
+[Download v1.0.0 (.jar)](https://github.com/anhkhoi1221py-arch/symbolic-math-engine/releases/download/v1.0.0/SymbolicMathEngine-v1.0.0.jar)
 
 Requires Java 17 or later.
 
@@ -25,8 +25,8 @@ java -jar SymbolicMathEngine-v1.0.0.jar
 Install a JDK and make sure both `java` and `javac` are on your PATH. Tested with JDK 25.0.2. The GUI requires a desktop environment. No external libraries are needed.
 
 ```sh
-git clone https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine.git
-cd Interactive_Symbolic_Mathematics_Engine
+git clone https://github.com/anhkhoi1221py-arch/symbolic-math-engine.git
+cd symbolic-math-engine
 javac -encoding UTF-8 -d bin src/*.java Test/*.java
 java -cp bin Main
 ```
