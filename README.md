@@ -10,6 +10,16 @@ Enter `2^3^2` to see why the result is **512**. The right subtree evaluates `3^2
 
 ![Swing GUI showing the right-nested power tree and its simplified value of 512](docs/power.png)
 
+## Download
+
+[Download v1.0.0 (.jar)](https://github.com/anhkhoi1221py-arch/Interactive_Symbolic_Mathematics_Engine/releases/download/v1.0.0/SymbolicMathEngine-v1.0.0.jar)
+
+Requires Java 17 or later.
+
+```bash
+java -jar SymbolicMathEngine-v1.0.0.jar
+```
+
 ## Quick start
 
 Install a JDK and make sure both `java` and `javac` are on your PATH. Tested with JDK 25.0.2. The GUI requires a desktop environment. No external libraries are needed.
