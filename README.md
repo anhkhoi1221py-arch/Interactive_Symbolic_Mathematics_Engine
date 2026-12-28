@@ -79,6 +79,43 @@ Both evaluators use Java's `Math.pow`. Some inputs produce non-finite results, s
 
 The engine supports decimal numbers, variables, parentheses, unary minus, exponentiation and the four basic arithmetic operations. Write multiplication explicitly as `2*x`. Calculations use Java `double` values, so rounding errors are possible. Symbolic operations are limited to local simplification rules. Equation solving and differentiation are outside the current scope.
 
+## System Architecture
+
+The application separates expression processing, evaluation,
+simplification, and visualization into dedicated components.
+
+```mermaid
+flowchart TD
+    A["User Input"] --> B["Lexer"]
+    B -->|Tokens| C["Parser"]
+    C -->|Shunting-yard Algorithm| D["Postfix Expression"]
+
+    D --> E["Expression Tree"]
+    D --> F["Postfix Evaluator"]
+
+    E --> G["Recursive Evaluator"]
+    E --> H["Simplifier"]
+
+    H --> I["Simplified Tree"]
+    I --> J["Simplified Evaluation"]
+
+    K["Variable Table"] --> F
+    K --> G
+    K --> J
+
+    F --> L["Results"]
+    G --> L
+    J --> L
+
+    E --> M["Tree Visualization"]
+    I --> M
+```
+
+The same postfix expression is used for both stack-based evaluation
+and expression tree construction. This allows the system to compare
+different evaluation strategies while supporting symbolic
+simplification and tree visualization.
+
 ## How it works
 
 1. [Lexer](src/Lexer.java) reads the input into an ordered list of tokens. Each token retains its starting position for error reporting.
